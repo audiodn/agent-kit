@@ -116,7 +116,8 @@ function isClientFile(relPath, content) {
 
 // ---- rules ----------------------------------------------------------------
 
-const SECRET_LITERAL = /adn_[a-z]+_[A-Za-z0-9]{6,}/;
+// Require a digit so tool names (adn_get_webhooks) are not treated as keys.
+const SECRET_LITERAL = /adn_[a-z]+_(?=[A-Za-z0-9]*\d)[A-Za-z0-9]{6,}/;
 const BEARER_LITERAL = /Bearer\s+adn_[A-Za-z0-9_]{6,}/i;
 const V1_URL = /\/v1\/[A-Za-z0-9_\-/{}:$.]+/g;
 const HOST_V1 = /https?:\/\/([A-Za-z0-9.\-]+)\/v1\b/g;
@@ -186,7 +187,6 @@ function ruleFindings(file, relPath, content, known, config) {
       [/\/v1\/play-session/, 'Use the underscore path /v1/play_session.'],
       [/\bttl_seconds\b/, 'Use expires_in, not ttl_seconds.'],
       [/session\.url\b/, 'Upload sessions do not return a URL; create a per-track upload URL (track_upload.upload_url).'],
-      [new RegExp(`${MARKETING_HOST.replace('.', '\\.')}/docs`), 'Docs live at https://audiodeliverynetwork.com/docs (marketing host), API at api.audiodelivery.net.'],
     ];
     for (const [re, remedy] of OBSOLETE) {
       if (re.test(line)) add('obsolete-doc-url', 'warn', i, 'Obsolete or incorrect AudioDN reference.', remedy);

@@ -6,7 +6,10 @@ polling. Three independent webhooks exist; enable whichever you need.
 
 ## Shared delivery model
 
-- Configured in the dashboard (**Settings -> Webhook**), not via the API.
+- Set in the dashboard (**Settings -> Webhook**) or with the API
+  (`GET|PUT /v1/organization/{organization_id}/webhooks`,
+  `POST .../webhooks/test`). MCP tools: `adn_get_webhooks`, `adn_set_webhooks`,
+  `adn_test_webhook`. An empty string clears a URL.
 - HTTP `POST`, `Content-Type: application/json`, with an `X-ADN-Event` header.
 - Delivery is at-least-once, fire-and-forget, and unordered.
 - Requests are currently **unsigned** — treat the URL as a secret and, if needed,

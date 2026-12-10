@@ -23,8 +23,8 @@ delivery. Not a fit: local-only editing, realtime WebRTC, or LUFS mastering.
 - Play sessions with signed, time-gated output URLs
 - Optional HMAC URL signing for public/entitled delivery
 - Web components: player, uploader, (voice) recorder, waveform
-- MCP server for agent-assisted development and optional live API tools
-  (list/store/play once an API Access key is configured)
+- MCP server for agent-assisted development. Hosted live tools use OAuth
+  account login; local stdio uses `ADN_API_KEY`
 
 ## Pricing model (product guidance)
 
@@ -39,7 +39,7 @@ https://audiodeliverynetwork.com/pricing before quoting other numbers.
 |------|------|
 | Marketing / docs | `https://audiodeliverynetwork.com` |
 | API | `https://api.audiodelivery.net` |
-| Account dashboard | `https://account.audiodeliverynetwork.com` |
+| Account dashboard | `https://account.audiodelivery.net` |
 | CDN delivery | `{organization_id}.audiodelivery.net` |
 | Hosted MCP | `https://mcp.audiodelivery.net/mcp` |
 

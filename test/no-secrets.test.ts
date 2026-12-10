@@ -14,9 +14,9 @@ function walk(dir: string): string[] {
   return out;
 }
 
-// A literal AudioDN key/secret would look like adn_<kind>_<random> or a Bearer
-// followed by such a literal. Env-var names and ${process.env.X} are fine.
-const SECRET_LITERAL = /adn_[a-z]+_[A-Za-z0-9]{6,}/;
+// A literal AudioDN key looks like adn_<kind>_<random> and includes a digit.
+// Tool names (adn_get_webhooks) do not. Env-var names are fine.
+const SECRET_LITERAL = /adn_[a-z]+_(?=[A-Za-z0-9]*\d)[A-Za-z0-9]{6,}/;
 const BEARER_LITERAL = /Bearer\s+adn_[A-Za-z0-9_]{6,}/i;
 
 describe('no hardcoded secrets in shipped assets', () => {

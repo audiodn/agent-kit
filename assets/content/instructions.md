@@ -41,11 +41,14 @@ If your assistant speaks the Model Context Protocol, you can call AudioDN throug
 its MCP server instead of writing raw HTTP. It exposes the same API operations as
 tools plus offline, grounded documentation/knowledge tools. Two ways to connect:
 
-- Hosted (remote): `https://mcp.audiodelivery.net/mcp`. Knowledge/doc tools work
-  with no key; live API tools activate when you send your AudioDN key as
-  `Authorization: Bearer adn_...` or `X-ADN-API-Key: adn_...`. Delete tools are
-  never exposed there.
-- Local (stdio): `npx @audiodn/mcp` with `ADN_API_KEY` set to a server-side key.
+- Hosted (remote): `https://mcp.audiodelivery.net/mcp`. This is the primary
+  path. Knowledge tools, `adn_build_player_embed`, and `adn_sign_in` work
+  without an account. Live API tools return 401 so the client starts OAuth at
+  account.audiodelivery.net. Pasted API Access keys are rejected. Deletes are
+  available after sign-in and support `dry_run=true` — confirm with the user
+  before a real delete.
+- Local (stdio): `npx -y @audiodn/mcp` with `ADN_API_KEY` set to a server-side
+  key. This is the secondary path. Knowledge tools work without the key.
 
 This does not replace the rules above — API Access keys still stay server-side,
 and the same canonical OpenAPI remains the source of truth.

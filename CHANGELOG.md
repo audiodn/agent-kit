@@ -3,6 +3,18 @@
 All notable changes to `@audiodn/agent-kit` are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## 0.4.0
+
+- Installed guidance matches hosted MCP: OAuth account login is the primary
+  path, and a pasted API Access key is rejected there. `ADN_API_KEY` is only
+  for local stdio.
+- Skill resynced from `@audiodn/ai-plugin` (store-audio handoff, webhook API,
+  account host `account.audiodelivery.net`, OpenAPI 1.5.0 endpoint list).
+- Bundled OpenAPI snapshot refreshed to 1.5.0.
+- Validator no longer warns on `audiodeliverynetwork.com/docs`.
+- `validate.mjs` follows symlinked temp paths, so a direct run still exits
+  non-zero when it finds errors.
+
 ## 0.3.1
 
 - Prefer player attribute `outputs` (`output-indexes` / `variants` remain

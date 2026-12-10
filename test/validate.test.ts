@@ -79,6 +79,19 @@ describe('validator rules', () => {
     });
     expect(rules(cwd)).toContain('obsolete-doc-url');
   });
+
+  it('accepts OpenAPI 1.5 paths and canonical docs links', () => {
+    const cwd = project({
+      'server.js': [
+        "fetch('https://api.audiodelivery.net/v1/organization/{organization_id}/webhooks');",
+        "fetch('https://api.audiodelivery.net/v1/track/{track_id}/processing');",
+        "const docs = 'https://audiodeliverynetwork.com/docs/integration';",
+      ].join('\n'),
+    });
+    const found = rules(cwd);
+    expect(found).not.toContain('invented-endpoint');
+    expect(found).not.toContain('obsolete-doc-url');
+  });
 });
 
 describe('validator clean pass + config', () => {

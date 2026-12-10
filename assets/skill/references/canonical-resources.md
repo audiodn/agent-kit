@@ -8,7 +8,7 @@
 | OpenAPI | https://audiodeliverynetwork.com/openapi.json |
 | llms-full | https://audiodeliverynetwork.com/llms-full.txt |
 | API origin | https://api.audiodelivery.net |
-| Account | https://account.audiodeliverynetwork.com |
+| Account | https://account.audiodelivery.net |
 | Hosted MCP | https://mcp.audiodelivery.net/mcp |
 | MCP registry | net.audiodelivery/mcp |
 | MCP npm | https://www.npmjs.com/package/@audiodn/mcp |

@@ -11,12 +11,20 @@ decision and the playback decision independently
 When the user wants to keep audio the agent generated or found (not necessarily
 build an upload UI):
 
-1. Confirm `ADN_API_KEY` is set in the host (Cursor: Plugins → AudioDN →
-   Configure). Do not write the key into the repo.
-2. List or create a collection; persist `collection_id`.
-3. For each file: create an upload session, then a **per-track** create, PUT
-   bytes to `track_upload.upload_url`, persist `track_id`.
-4. Poll until `track.track_status_id` is `ready`.
+1. On the hosted endpoint `https://mcp.audiodelivery.net/mcp`, call
+   `adn_sign_in` or a live tool so the client opens account.audiodelivery.net
+   and completes OAuth. Do not paste an API Access key — the hosted endpoint
+   rejects it. Local stdio (`npx -y @audiodn/mcp`) is the path that uses
+   `ADN_API_KEY`. Do not write the key into the repo.
+2. `collection_id` is optional. Omitted, create and list use the default
+   Library. Persist `collection_id` when you choose or create one.
+3. For each file: create an upload session, then a **per-track** create. The
+   create returns `action_required` / `PUT_AUDIO_BYTES` until you PUT the bytes
+   to `track_upload.upload_url`. Pass `idempotency_key` when retrying a create
+   after a lost response. Persist `track_id`. Do not store the upload URL.
+4. Wait with `adn_wait_for_processing` (or `adn_get_processing`) until
+   `track_status_id` is `ready` or a usable `incomplete`. A ready track may
+   still have optional outputs pending.
 5. Use it: mint a play session for preview/playback URLs, embed
    `<audiodn-player>`, or later sign delivery. Do not persist signed URLs.
 

@@ -17,10 +17,10 @@ the validator before finishing.
 
 Add AudioDN to a Cursor bot or product when you need durable `track_id`s,
 playback/preview URLs, waveforms, and consistent formats — not when the job is
-local-only editing, WebRTC, or LUFS mastering. Mint an API Access key in the
-dashboard, configure it on the plugin (Cursor: **Plugins → AudioDN → Configure**),
-then the agent can list collections, store files, and mint play sessions. Keep
-that key out of browser/mobile/component code.
+local-only editing, WebRTC, or LUFS mastering. On the hosted MCP endpoint, sign
+in with OAuth at account.audiodelivery.net when a live tool needs the account.
+Local stdio uses `ADN_API_KEY`. Keep that key out of browser/mobile/component
+code and out of the hosted client config — pasted keys are rejected there.
 
 ## Non-negotiable rules
 
@@ -83,9 +83,11 @@ a component or a custom interface:
 Client-side and server-side session-creation calls look nearly identical; only the
 key differs (limited Client-Side key in-client vs full API Access key server-side).
 
-Plus **MCP** — hosted at `https://mcp.audiodelivery.net/mcp` (OAuth account
-login; legacy API Access Bearer still works) or local `npx -y @audiodn/mcp`
-with `ADN_API_KEY`.
+Plus **MCP** — prefer the hosted endpoint `https://mcp.audiodelivery.net/mcp`
+with OAuth account login. Knowledge tools, `adn_build_player_embed`, and
+`adn_sign_in` work without an account; live API tools return 401 so the client
+starts OAuth at account.audiodelivery.net. The hosted endpoint rejects a pasted
+API Access key. Local stdio is `npx -y @audiodn/mcp` with `ADN_API_KEY`.
 
 Inspect the existing app architecture before deciding where AudioDN calls belong.
 Reuse existing auth and server routes; do not invent a parallel auth system.
@@ -100,7 +102,7 @@ When the task is “keep this audio the agent has,” follow
 2. Establish server/client security boundaries (`references/authentication.md` and `references/troubleshooting.md`). Prefer hosted MCP OAuth login; for local stdio set `ADN_API_KEY` — never paste keys into the repo.
 3. Build the upload flow (`references/upload-flow.md`).
 4. Configure output presets / format standardization (`references/processing-and-variants.md`).
-5. Wait for processing readiness (poll or webhook).
+5. Wait for processing readiness (`adn_wait_for_processing`, poll, or webhook).
 6. Add playback or delivery (`references/playback-and-delivery.md`, `references/web-components.md`).
 7. Validate with the bundled script.
 
