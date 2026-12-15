@@ -1,5 +1,5 @@
 {
-  "note": "Canonical AudioDN v1 path templates from audiodn-mono/www/public/openapi.json. Used by validate-audiodn-project.mjs to detect invented endpoints.",
+  "note": "Canonical AudioDN v1 path templates. Regenerated from the public OpenAPI by scripts/sync-canonical.mjs. Used by validate.mjs to detect invented endpoints.",
   "openapiVersion": "1.5.0",
   "apiBase": "https://api.audiodelivery.net/v1",
   "paths": [

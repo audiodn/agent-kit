@@ -5,13 +5,13 @@
     {
       "name": "openapi.json",
       "url": "https://audiodeliverynetwork.com/openapi.json",
-      "fetchedAt": "2026-12-10",
+      "fetchedAt": "2026-12-15",
       "sha256": "d94cab6178baed242299a126c29725482d96f341781684c3db2fb4d23d9016d5"
     },
     {
       "name": "llms-full.txt",
       "url": "https://audiodeliverynetwork.com/llms-full.txt",
-      "fetchedAt": "2026-12-10",
+      "fetchedAt": "2026-12-15",
       "sha256": "b2593f7a59605cdfa65396e64907182dc0893f50fb4c2b94857978c0e9119fe4"
     }
   ]
