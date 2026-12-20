@@ -3,6 +3,11 @@
 All notable changes to `@audiodn/agent-kit` are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## 0.5.1
+
+- Skill resynced from `@audiodn/ai-plugin` 1.4.0: gated previews,
+  transcription, and output preset workflows; platform-neutral wording.
+
 ## 0.5.0
 
 - Skill resynced from `@audiodn/ai-plugin` 1.3.0: MCP setup/intents/reporting/

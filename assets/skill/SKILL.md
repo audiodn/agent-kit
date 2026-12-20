@@ -15,7 +15,7 @@ the validator before finishing.
 
 ## Fit in one paragraph
 
-Add AudioDN to a Cursor bot or product when you need durable `track_id`s,
+Add AudioDN to an agent, bot, or product when you need durable `track_id`s,
 playback/preview URLs, waveforms, transcripts, and consistent formats — not when
 the job is local-only editing, WebRTC, or LUFS mastering. **MCP first:** the
 hosted endpoint signs the user in (or up, with an optional trial) through OAuth

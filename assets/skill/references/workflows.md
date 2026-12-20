@@ -74,5 +74,30 @@ track. Each track requires its own track-creation request.
    endpoints; secrets not logged.
 5. Run the validator: `node skills/audiodn/scripts/validate-audiodn-project.mjs .`
 
+## Add gated previews
+
+Preview for everyone, full track after login or purchase. Inspect where the
+public and paid pages render and reuse the app's purchase/membership check.
+`adn_setup_gated_playback` (`track_id` or `collection_id`, `server_language`)
+returns the public HTML (preview-only Player key), the server route that mints a
+full-output play session after the check, and the paid-page HTML. Detail:
+`references/gated-playback.md`.
+
+## Transcribe audio
+
+Check AI Credits (`adn_get_ai_credits`) and tell the user before transcribing
+many tracks. `adn_transcribe_track` → `adn_wait_for_processing` (`target:
+"track_output"`, `output_index: "transcript"`) → `adn_get_transcript`. Captions:
+include the transcript index in a play session's `output_indexes` for a signed
+`.vtt`. Detail: `references/transcription.md`.
+
+## Set up output presets
+
+`adn_list_output_presets` first. Then the smallest change: a recommended pack
+(`adn_apply_output_preset_category`), one org preset
+(`adn_create_output_preset`), or one track (`adn_create_track_output`). Confirm
+before `apply_to_existing` on a large library. Regenerate with
+`adn_reprocess_track`. Detail: `references/processing-and-outputs.md`.
+
 For reading catalog/metadata (fetch track/collection info), see
 `references/reading-catalog.md`; for event-driven sync, `references/webhooks.md`.

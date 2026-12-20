@@ -15,7 +15,7 @@ product can mix them (for example, signed previews plus gated full tracks). Ther
 is no single "Web / Mobile / Hybrid / Server-side" mode to pick up front — that
 older framing is retired (see the legacy map at the end).
 
-**Cursor bot / agent library.** If the goal is “keep audio this agent generated or
+**Agent or bot audio library.** If the goal is “keep audio this agent generated or
 found,” connect hosted MCP with OAuth (or local stdio with `ADN_API_KEY`) to
 store tracks, then a play session or player for preview. That is the same upload
 sequence as any other terminal; there is no separate agent API. See

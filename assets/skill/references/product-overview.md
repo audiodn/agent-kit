@@ -4,7 +4,7 @@ AudioDN (Audio Delivery Network) is a hosted audio library and delivery
 platform: store audio, transcode it to consistent playback outputs, then play,
 preview, or deliver it. It is operated by Audio Delivery Network.
 
-## Why add it (including to a Cursor bot)
+## Why add it (including to an agent or bot)
 
 Agents constantly generate or stumble on audio — TTS clips, downloads, voice
 notes, demo tracks. AudioDN is the place to **keep those files**, then **play
