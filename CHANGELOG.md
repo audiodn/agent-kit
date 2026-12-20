@@ -3,13 +3,13 @@
 All notable changes to `@audiodn/agent-kit` are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.5.0
 
 - Skill resynced from `@audiodn/ai-plugin` 1.3.0: MCP setup/intents/reporting/
   billing (`mcp.md`), gated preview/full playback, transcription;
   `processing-and-variants.md` renamed `processing-and-outputs.md`;
-  `output_indexes`, `outputs="hq,lq"`, `apply_to_existing`; OpenAPI 1.6.0
-  endpoint list.
+  `output_indexes`, `outputs="hq,lq"`, `apply_to_existing`; reprocess and
+  category backfill; OpenAPI 1.6.3 endpoint list.
 - Managed guidance points at those references, scopes Client-Side keys with
   `output_indexes`, and names the usage tools.
 - `npm run sync` no longer writes `assets/skill/scripts/known-endpoints.json`

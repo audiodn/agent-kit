@@ -44,10 +44,17 @@ Do not assume a just-uploaded track is ready. The uploader component’s
   (`adn_apply_output_preset_category`), `category_id` one of `podcasting`,
   `music`, `ecommerce`, `audiobooks`, `voice_messages`, `video`, `general`.
   Existing indexes are skipped. Podcasting and audiobooks include a transcript.
+  `apply_to_existing: true` (+ optional `collection_id`) processes the existing
+  library with the new presets, one job per track; the transcript preset is
+  never backfilled (it would spend AI Credits on every track).
 - **One track only:** `POST /v1/track/{track_id}/output`
   (`adn_create_track_output`) with `transcode`, `preview`, or `transcribe`
   (`language`, `diarize`; see `references/transcription.md`). The track returns
   to processing until the new output is ready.
+- **Retry / regenerate:** `POST /v1/track/{track_id}/reprocess`
+  (`adn_reprocess_track`). No body reruns outputs that failed or were never
+  produced; `output_indexes` reruns exactly those. Outputs overwrite their
+  previous files. Transcription reruns only when named.
 
 ## Terminology — “normalization”
 

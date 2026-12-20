@@ -17,7 +17,7 @@ describe('canonical guidance content', () => {
     expect(body).not.toMatch(/legacy API Access Bearer still works/);
   });
 
-  it('synced skill matches hosted OAuth and OpenAPI 1.6.1', () => {
+  it('synced skill matches hosted OAuth and OpenAPI 1.6.3', () => {
     const trouble = readFileSync(
       join(PACKAGE_ROOT, 'assets/skill/references/troubleshooting.md'),
       'utf8',
@@ -27,7 +27,7 @@ describe('canonical guidance content', () => {
     const known = JSON.parse(
       readFileSync(join(PACKAGE_ROOT, 'assets/skill/scripts/known-endpoints.json'), 'utf8'),
     );
-    expect(known.openapiVersion).toBe('1.6.1');
+    expect(known.openapiVersion).toBe('1.6.3');
     expect(known.paths).toContain('/v1/organization/{organization_id}/webhooks');
     expect(known.paths).toContain('/v1/track/{track_id}/processing');
   });

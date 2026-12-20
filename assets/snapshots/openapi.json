@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AudioDN API",
-    "version": "1.6.1",
+    "version": "1.6.3",
     "summary": "Audio delivery infrastructure: upload, transcode, secure delivery, and playback.",
     "description": "AudioDN provides a REST API and embeddable web components for managing and delivering audio at scale.\n\nAuthentication: bearer token via the `Authorization` header. Use a server-side API key for full access; mint scoped client-side keys (Player or Uploader) for browsers and mobile apps. Client-side keys can only create play sessions (Player) or upload sessions (Uploader); every other endpoint needs an API Access key and answers 401 (403 on billing and AI Credit routes) to a client-side key.\n\nAll endpoints are prefixed with `/v1/`.",
     "contact": {
@@ -5067,7 +5067,7 @@
         ],
         "operationId": "applyOutputPresetCategory",
         "summary": "Apply recommended output preset category",
-        "description": "Seed recommended org presets for a use-case category. Duplicate indexes are skipped.",
+        "description": "Seed recommended org presets for a use-case category. Duplicate indexes are skipped. New presets apply to new uploads; pass apply_to_existing to also process tracks already in the library (one job per track for all new presets; optional collection_id limits it to one collection). Transcription presets are never backfilled, because that would spend AI Credits across the library; transcribe individual tracks with POST /v1/track/{track_id}/output. The response then includes applied_to_existing.",
         "security": [
           {
             "bearerAuth": []
@@ -5094,6 +5094,16 @@
                       "video",
                       "general"
                     ]
+                  },
+                  "apply_to_existing": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Also process tracks that already exist with the presets this call creates (not transcription)."
+                  },
+                  "collection_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "With apply_to_existing, only process tracks in this collection."
                   }
                 }
               }
@@ -5467,6 +5477,156 @@
         "responses": {
           "200": {
             "description": "Acknowledged."
+          }
+        }
+      }
+    },
+    "/v1/track/{track_id}/reprocess": {
+      "post": {
+        "tags": [
+          "Output Presets"
+        ],
+        "operationId": "reprocessTrack",
+        "summary": "Reprocess a track's outputs",
+        "description": "Runs a track's outputs again in one processing job. Without a body it reruns the outputs that failed or were never produced (for example a preset added after the track was uploaded). With output_indexes it reruns exactly those, even if they succeeded. Each output overwrites its previous file in place. Transcription reruns only when its index is named, because it spends AI Credits. The original and cover are never reprocessed. When nothing needs work, job_id is null and output_indexes is empty. Poll GET /v1/track/{track_id}/processing or wait for the Track Processing webhook.",
+        "parameters": [
+          {
+            "name": "track_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "output_indexes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "description": "Output indexes to run again (e.g. [\"hq\", \"preview\"]). Omit to rerun failed or missing outputs."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reprocessing queued (or nothing to do).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/OkEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "track_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "job_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uuid"
+                        },
+                        "output_indexes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Outputs that will be produced again."
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "description": "The track has no source file to process yet."
+          },
+          "402": {
+            "description": "A transcription output was named and the AI Credit balance is too low.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api_key/renew": {
+      "post": {
+        "tags": [
+          "API Keys"
+        ],
+        "operationId": "renewApiKey",
+        "summary": "Renew an MCP sign-in key",
+        "description": "Extends the calling key's expiry to 30 days from now. Only for API Access keys created by MCP sign-in (OAuth); the hosted MCP server calls it while a connection is in use, so a connection that stops being used leaves no valid key. Other keys get 400. Revoke an MCP key by deleting it (DELETE /v1/api_key/{api_key_id} or the dashboard).",
+        "responses": {
+          "200": {
+            "description": "Renewed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/OkEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "api_key_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "expires_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
           }
         }
       }
