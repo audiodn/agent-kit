@@ -92,5 +92,7 @@ Say “supported input formats,” not “every audio format.”
 Waveform **levels** may be scaled 0–1 for visualization (`is_normalize` in
 analysis/waveform contexts) — that is display data, not loudness mastering.
 
-Canonical: https://audiodelivery.net/docs/output-presets and
+Canonical: https://audiodelivery.net/docs/output-presets (settings reference with
+types and defaults: `#settings`), https://audiodelivery.net/docs/api/track-outputs
+(one track, on demand), and
 `/docs/webhooks/track-processing`.
