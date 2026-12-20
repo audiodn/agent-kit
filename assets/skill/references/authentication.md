@@ -4,7 +4,7 @@
 
 | Type | Where | Role |
 |------|-------|------|
-| **API Access** | Server only | Full API access via `Authorization: Bearer <key>`. Mint client keys; create upload/play sessions; manage resources. Created in the dashboard, not via public `POST /v1/api_key`. |
+| **API Access** | Server only | Full API access via `Authorization: Bearer <key>`. Mint client keys; create upload/play sessions; manage resources. Created in the dashboard (or by hosted MCP OAuth, as `MCP · …`), not via public `POST /v1/api_key`. |
 | **Client-Side Player** (`player`) | Browser / app / `<audiodn-player>` | Playback-scoped. Can create play sessions in-client. |
 | **Client-Side Uploader** (`uploader`) | Browser / app / `<audiodn-uploader>` | Upload-scoped. Can create upload sessions in-client. |
 | **Inline Share** (`share`) | Public share path | Single-output inline share via `GET /v1/stream/{track_id}/{share_key}`. Creatable via `POST /v1/api_key` or the dashboard. Exactly one output index; `expires_at` ignored. |
@@ -25,6 +25,11 @@ The two calls look nearly identical — only the key differs. The real invariant
 session ID are the client-safe credentials. Session creation is not inherently
 server-only.
 
+Client-Side keys can **only** create play/upload sessions and use the
+play/upload/stream routes. Everything else — catalog, presets, keys, webhooks,
+usage, billing — needs the API Access key on a server, or OAuth through the
+hosted MCP (`references/mcp.md`).
+
 ## Minting client-side keys
 
 `POST /v1/api_key` (API Access Bearer required) creates `player`, `uploader`, or
@@ -34,8 +39,12 @@ not via this endpoint. Scoping and lifetime:
 - `title` and `api_key_type_id` (`player` | `uploader` | `share`) required.
 - `collection_id` limits the key to one collection; `track_id` limits to a track
   (requires `collection_id`); `creator_id` limits to a creator.
-- `variants` — allowed delivery indexes (required, exactly one, for `share`;
-  optional for `player`).
+- `output_indexes` — output preset indexes the key may use (required, exactly
+  one, for `share`; optional for `player`). A public player key should almost
+  always set it, e.g. `["preview"]` for a preview-only page. Legacy alias:
+  `variants`.
+- `is_downloadable` — player keys only; lets sessions from this key offer
+  downloads (the session must also ask for them).
 - `expires_at` — optional for `player` / `uploader`; **omit for a key that never
   expires** (ignored for `share`).
 - The full key is returned **once** and is never retrievable again — store it
@@ -48,6 +57,7 @@ not via this endpoint. Scoping and lifetime:
 - `GET /v1/play_session/{play_session_id}`
 - `GET /v1/play/{play_session_id}/{play_track_id}`
 - `GET /v1/play/{play_session_id}/{play_track_id}/{variant_index}/download`
+  (`variant_index` is the output index; historical path name)
 
 Inline share uses the share key in the path (also no Bearer):
 `GET /v1/stream/{track_id}/{api_key}`.

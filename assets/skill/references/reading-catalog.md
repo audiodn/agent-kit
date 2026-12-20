@@ -13,6 +13,10 @@ session-gated reads use a session ID and take no Authorization header.
   `base_path` / `base_url` are returned on **create** responses.
 - `GET /v1/collection/{collection_id}` — one collection. (`getCollection`)
 - `GET /v1/collection` — list collections (`limit` max 100, `offset`). (`listCollections`)
+- `GET /v1/track` — list or search tracks across the whole organization,
+  newest first. `q` searches `player_title`, `file_name`, `organization_index`
+  (exact matches first, max 20); `collection_id` / `creator_id` narrow it.
+  (`listTracks`; MCP `adn_list_tracks`, or `adn_find_resource` for one name)
 - `GET /v1/collection/{collection_id}/track` — list tracks in a collection.
   (`listCollectionTracks`)
 - `GET /v1/output_preset` — list org output presets (`index`, type id, `props`);
@@ -38,7 +42,7 @@ Create a collection before uploading if you do not have one:
 ## Notes
 
 - `track.track_status_id === 'ready'` (or a usable `incomplete`) gates playback —
-  see `references/processing-and-variants.md`.
+  see `references/processing-and-outputs.md`.
 - Prefer the ready-made `cover_image` size URLs on play-session / play-track
   responses over rebuilding them from `cloudflare_image_id`.
 

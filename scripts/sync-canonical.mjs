@@ -3,13 +3,19 @@
 // site. One-way: agent-kit reads the public website; it never depends on the
 // AudioDN monorepo. Run manually (`npm run sync`) or in the scheduled workflow.
 //
-// Updates:
+// Writes ONLY assets/snapshots/:
 //   assets/snapshots/openapi.json
 //   assets/snapshots/llms-full.txt
 //   assets/snapshots/sources.json      (urls, fetchedAt, sha256, openapiVersion)
-//   assets/skill/scripts/known-endpoints.json  (regenerated from OpenAPI paths)
+//
+// It never writes assets/skill/. That tree (including
+// scripts/known-endpoints.json) is owned by ai-plugin and replaced wholesale by
+// `npm run sync:skill` (scripts/sync-from-plugin.mjs). Writing it here would be
+// clobbered on the next sync:skill. Instead this script reports drift between
+// the fresh OpenAPI paths and the synced known-endpoints.json; fix drift in
+// ai-plugin, then run sync:skill.
 import { createHash } from 'node:crypto';
-import { writeFileSync, readFileSync } from 'node:fs';
+import { existsSync, writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,6 +41,7 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const sources = [];
   let openapiVersion = 'unknown';
+  let openapiPaths = [];
 
   for (const t of TARGETS) {
     process.stdout.write(`Fetching ${t.url} ... `);
@@ -46,15 +53,7 @@ async function main() {
     if (t.name === 'openapi.json') {
       const spec = JSON.parse(body);
       openapiVersion = spec.info?.version || 'unknown';
-      const paths = Object.keys(spec.paths || {}).sort();
-      const known = {
-        note: 'Canonical AudioDN v1 path templates. Regenerated from the public OpenAPI by scripts/sync-canonical.mjs. Used by validate.mjs to detect invented endpoints.',
-        openapiVersion,
-        apiBase: 'https://api.audiodelivery.net/v1',
-        paths,
-      };
-      writeFileSync(KNOWN, `${JSON.stringify(known, null, 2)}\n`);
-      console.log(`  regenerated known-endpoints.json (${paths.length} paths)`);
+      openapiPaths = Object.keys(spec.paths || {}).sort();
     }
   }
 
@@ -66,8 +65,23 @@ async function main() {
   writeFileSync(join(SNAP, 'sources.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   console.log('Wrote sources.json.');
 
-  // Guard: known-endpoints must still be valid JSON.
-  JSON.parse(readFileSync(KNOWN, 'utf8'));
+  // Read-only drift report against the skill synced from ai-plugin.
+  if (existsSync(KNOWN)) {
+    const known = JSON.parse(readFileSync(KNOWN, 'utf8'));
+    const knownPaths = new Set(known.paths || []);
+    const missing = openapiPaths.filter((p) => !knownPaths.has(p));
+    const extra = [...knownPaths].filter((p) => !openapiPaths.includes(p));
+    if (missing.length || extra.length || known.openapiVersion !== openapiVersion) {
+      console.warn(
+        `WARN skill known-endpoints.json (OpenAPI ${known.openapiVersion}) differs from the snapshot (${openapiVersion}).`,
+      );
+      if (missing.length) console.warn(`  missing: ${missing.join(', ')}`);
+      if (extra.length) console.warn(`  extra:   ${extra.join(', ')}`);
+      console.warn('  Update ai-plugin/src/skills/audiodn/scripts/known-endpoints.json, then npm run sync:skill.');
+    } else {
+      console.log(`Skill known-endpoints.json matches OpenAPI ${openapiVersion}.`);
+    }
+  }
   console.log('Sync complete.');
 }
 

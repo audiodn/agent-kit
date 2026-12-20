@@ -60,9 +60,17 @@ and obsolete documentation URLs. Implementation:
 
 ## Canonical sources
 
-- Skill + references: synced from `../ai-plugin/src/skills/audiodn`
-- OpenAPI snapshot: `npm run sync` from `https://audiodelivery.net/openapi.json`
-  (or local mono via `AUDIODN_LOCAL_PUBLIC`)
+Two sync scripts, each owning one tree, so neither clobbers the other:
+
+| Command | Reads | Writes (only) |
+|---|---|---|
+| `npm run sync:skill` (`scripts/sync-from-plugin.mjs`) | `../ai-plugin/src/skills/audiodn` (or `ADN_PLUGIN_SKILL`) | `assets/skill/` — replaced wholesale, plus the `validate.mjs` shim |
+| `npm run sync` (`scripts/sync-canonical.mjs`) | `https://audiodelivery.net/openapi.json`, `/llms-full.txt` (or `AUDIODN_SITE`) | `assets/snapshots/` (`openapi.json`, `llms-full.txt`, `sources.json`) |
+
+`ai-plugin` is the single source for the Skill, including
+`scripts/known-endpoints.json`. `npm run sync` only reports drift between the
+fresh OpenAPI and the synced `known-endpoints.json`; fix it in ai-plugin, then
+run `npm run sync:skill`. Tests fail if the two disagree.
 
 If you also install the Cursor/Claude/Codex AudioDN plugin in the same repo,
 prefer one skill source — this kit and the plugin ship the same skill after

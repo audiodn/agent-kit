@@ -4,6 +4,10 @@
  * product voice. Adds a validate.mjs shim that re-exports the plugin validator
  * (keeps `npx @audiodn/agent-kit validate` and smoke paths working).
  *
+ * Owns assets/skill/ entirely (it is deleted and recopied). ai-plugin is the
+ * single source, including scripts/known-endpoints.json. scripts/sync-canonical.mjs
+ * owns assets/snapshots/ only, so the two syncs never write the same file.
+ *
  * Usage: node scripts/sync-from-plugin.mjs
  * Env: ADN_PLUGIN_SKILL — override source dir (default ../ai-plugin/src/skills/audiodn)
  */

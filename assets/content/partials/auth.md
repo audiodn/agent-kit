@@ -7,7 +7,10 @@ AudioDN credentials:
   Created only in the dashboard.
 - **Client-Side keys** (`player` / `uploader`): scoped keys safe to ship in a
   browser or app for web components **and** custom clients that call the
-  session routes. Mint via `POST /v1/api_key` with an API Access key.
+  session routes. Mint via `POST /v1/api_key` with an API Access key; limit
+  them with `output_indexes` (e.g. `["preview"]`), and allow player downloads
+  with `is_downloadable`. They can only create play/upload sessions — catalog,
+  usage, billing, and webhook routes need the API Access key.
 - **Inline Share key** (`share`): path credential for
   `GET /v1/stream/{track_id}/{share_key}` (exactly one output index). Also creatable
   via `POST /v1/api_key`.

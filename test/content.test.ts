@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildGuidanceBody } from '../src/core/render.js';
@@ -30,6 +30,54 @@ describe('canonical guidance content', () => {
     expect(known.openapiVersion).toBe('1.6.0');
     expect(known.paths).toContain('/v1/organization/{organization_id}/webhooks');
     expect(known.paths).toContain('/v1/track/{track_id}/processing');
+  });
+
+  it('teaches output_indexes / outputs, not variants, as the instruction', () => {
+    expect(body).toMatch(/output_indexes/);
+    expect(body).toMatch(/outputs="hq,lq"/);
+    expect(body).toMatch(/apply_to_existing/);
+    expect(body).toMatch(/adn_setup_gated_playback/);
+    expect(body).not.toMatch(/processing-and-variants/);
+    expect(body).not.toMatch(/legacy body field: `variants`/);
+  });
+
+  it('every Skill reference the guidance points at is shipped', () => {
+    const refs = [...body.matchAll(/`references\/([\w-]+\.md)`/g)].map((m) => m[1]);
+    expect(refs.length).toBeGreaterThan(0);
+    for (const ref of refs) {
+      expect(existsSync(join(PACKAGE_ROOT, 'assets/skill/references', ref)), ref).toBe(true);
+    }
+  });
+
+  it('skill known-endpoints matches the bundled OpenAPI snapshot', () => {
+    const known = JSON.parse(
+      readFileSync(join(PACKAGE_ROOT, 'assets/skill/scripts/known-endpoints.json'), 'utf8'),
+    );
+    const spec = JSON.parse(readFileSync(join(PACKAGE_ROOT, 'assets/snapshots/openapi.json'), 'utf8'));
+    const sources = JSON.parse(readFileSync(join(PACKAGE_ROOT, 'assets/snapshots/sources.json'), 'utf8'));
+    expect(known.openapiVersion).toBe(spec.info.version);
+    expect(sources.openapiVersion).toBe(spec.info.version);
+    expect([...known.paths].sort()).toEqual(Object.keys(spec.paths).sort());
+  });
+
+  it('sync-canonical never writes into the plugin-owned skill tree', () => {
+    const script = readFileSync(join(PACKAGE_ROOT, 'scripts/sync-canonical.mjs'), 'utf8');
+    for (const m of script.matchAll(/writeFileSync\(([^,]+),/g)) {
+      expect(m[1]).not.toMatch(/KNOWN|skill/);
+    }
+  });
+
+  it('synced skill covers MCP 0.10 flows', () => {
+    const skillDir = join(PACKAGE_ROOT, 'assets/skill');
+    for (const ref of ['mcp.md', 'gated-playback.md', 'transcription.md', 'processing-and-outputs.md']) {
+      expect(existsSync(join(skillDir, 'references', ref)), ref).toBe(true);
+    }
+    expect(existsSync(join(skillDir, 'references/processing-and-variants.md'))).toBe(false);
+    const mcp = readFileSync(join(skillDir, 'references/mcp.md'), 'utf8');
+    expect(mcp).toMatch(/adn_get_plays/);
+    expect(mcp).toMatch(/adn_get_delivery/);
+    expect(mcp).toMatch(/success_url/);
+    expect(mcp).toMatch(/any language/);
   });
 
   it.each([

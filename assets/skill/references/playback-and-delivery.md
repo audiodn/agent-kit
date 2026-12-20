@@ -16,23 +16,31 @@ is **either** an API Access key on the server **or** a scoped Client-Side Player
 key used in-client (the two calls look nearly identical; only the key differs):
 
 - Body must include a non-empty `output_indexes` array (from
-  `GET /v1/output_preset`; legacy `GET /v1/variant`). `variants` is still
-  accepted on the same request and wins if both are set, so older clients keep
-  working. Also pass `track_id` or `collection_id`, optional `expires_in`
+  `GET /v1/output_preset`). `variants` is a deprecated alias that still works
+  (and wins if both are set — send only `output_indexes`). Also pass `track_id` or `collection_id`, optional `expires_in`
   (seconds; default 3600, min 60, max 86400) and `is_downloadable`.
-- Returns `play_session_id` and `first_track` with signed `variants[].url`,
+- Returns `play_session_id` and `first_track` with signed output URLs (wire
+  field `variants[].url`),
   waveform `levels`, and cover sizes. Pass the session ID to the ADN Player;
   use signed URLs only with a custom player.
 - More tracks: `GET /v1/play/{play_session_id}/{play_track_id}` (no Bearer — the
   session ID authorizes). `GET /v1/play_session/{play_session_id}` is also
   session-gated (no Bearer).
 
+## Preview for everyone, full version after purchase
+
+Public page: player key limited with `output_indexes: ["preview"]`. Paid page:
+server-minted play session with the full output after your own entitlement
+check. MCP `adn_setup_gated_playback` does both. See
+`references/gated-playback.md`.
+
 ## Downloads
 
 Downloads require a session created with `is_downloadable: true`.
 
 1. Create the play session with `is_downloadable: true` (and the download output
-   index in `variants`).
+   index in `output_indexes`). A Client-Side Player key also needs
+   `is_downloadable` on the key.
 2. `GET /v1/play/{play_session_id}/{play_track_id}/{variant_index}/download`
    (no Bearer) returns a short-lived download URL. Path segment is an output
    index (`variant_index` is the historical name).

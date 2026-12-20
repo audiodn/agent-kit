@@ -42,13 +42,20 @@ its MCP server instead of writing raw HTTP. It exposes the same API operations a
 tools plus offline, grounded documentation/knowledge tools. Two ways to connect:
 
 - Hosted (remote): `https://mcp.audiodelivery.net/mcp`. This is the primary
-  path. Knowledge tools, `adn_build_player_embed`, and `adn_sign_in` work
-  without an account. Live API tools return 401 so the client starts OAuth at
-  account.audiodelivery.net. Pasted API Access keys are rejected. Deletes are
-  available after sign-in and support `dry_run=true` — confirm with the user
-  before a real delete.
+  path. Knowledge tools and the embed builders work without an account. Live
+  API tools return 401 so the client starts OAuth at account.audiodelivery.net
+  (`adn_sign_in` starts it on purpose; sign-up and an optional trial happen
+  there). Pasted API Access keys are rejected. Deletes are available after
+  sign-in and support `dry_run=true` — confirm with the user before a real
+  delete.
 - Local (stdio): `npx -y @audiodn/mcp` with `ADN_API_KEY` set to a server-side
   key. This is the secondary path. Knowledge tools work without the key.
+
+After sign-in the MCP covers presets, client keys and embeds, gated preview /
+full playback, transcription, webhooks, usage reports (`adn_get_plays` = play
+sessions, `adn_get_delivery` = file requests by output, `adn_get_usage` =
+storage/processing/cost), and billing links. Users may ask in any language.
+See `references/mcp.md` in the Skill.
 
 This does not replace the rules above — API Access keys still stay server-side,
 and the same canonical OpenAPI remains the source of truth.

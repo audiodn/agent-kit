@@ -19,7 +19,10 @@ delivery. Not a fit: local-only editing, realtime WebRTC, or LUFS mastering.
 
 - Upload sessions and per-track signed upload URLs
 - Automatic processing (probe, waveform/levels, output generation)
-- Org-defined output presets (transcode recipes, previews, analysis assets)
+- Org-defined output presets (transcode recipes, previews, transcripts, analysis assets)
+- Gated playback: preview for everyone, full version after your own purchase check
+- Transcription and WebVTT captions (AI Credits)
+- Usage reporting: play sessions, per-output delivery, storage/processing cost
 - Play sessions with signed, time-gated output URLs
 - Optional HMAC URL signing for public/entitled delivery
 - Web components: player, uploader, (voice) recorder, waveform

@@ -3,6 +3,19 @@
 All notable changes to `@audiodn/agent-kit` are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Skill resynced from `@audiodn/ai-plugin` 1.3.0: MCP setup/intents/reporting/
+  billing (`mcp.md`), gated preview/full playback, transcription;
+  `processing-and-variants.md` renamed `processing-and-outputs.md`;
+  `output_indexes`, `outputs="hq,lq"`, `apply_to_existing`; OpenAPI 1.6.0
+  endpoint list.
+- Managed guidance points at those references, scopes Client-Side keys with
+  `output_indexes`, and names the usage tools.
+- `npm run sync` no longer writes `assets/skill/scripts/known-endpoints.json`
+  (it was overwritten by `sync:skill`); it writes only `assets/snapshots/` and
+  reports drift. ai-plugin is the single Skill source.
+
 ## 0.4.0
 
 - Installed guidance matches hosted MCP: OAuth account login is the primary
@@ -11,7 +24,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 - Skill resynced from `@audiodn/ai-plugin` (store-audio handoff, webhook API,
   account host `account.audiodelivery.net`, OpenAPI 1.5.0 endpoint list).
 - Bundled OpenAPI snapshot refreshed to 1.5.0.
-- Validator no longer warns on `audiodeliverynetwork.com/docs`.
+- Validator no longer warns on the retired docs host.
 - `validate.mjs` follows symlinked temp paths, so a direct run still exits
   non-zero when it finds errors.
 
