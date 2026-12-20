@@ -56,7 +56,7 @@ app.post('/webhooks/audiodn', (req, res) => {
 })
 ```
 
-Canonical: https://audiodeliverynetwork.com/docs/webhooks/track-processing/,
-https://audiodeliverynetwork.com/docs/webhooks/track-files/,
-https://audiodeliverynetwork.com/docs/webhooks/collection-sync/
+Canonical: https://audiodelivery.net/docs/webhooks/track-processing/,
+https://audiodelivery.net/docs/webhooks/outputs/,
+https://audiodelivery.net/docs/webhooks/collection-sync/
 Cross-check via MCP `adn_get_guide` topic `webhooks`.

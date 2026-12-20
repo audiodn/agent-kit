@@ -31,13 +31,13 @@ delivery. Not a fit: local-only editing, realtime WebRTC, or LUFS mastering.
 Public product messaging: storage-based pricing, free processing, unlimited
 plays, no egress fees. Maximum track lengths are **20 / 45 / 80 minutes**
 (Creator / Business / Platform & Enterprise). Confirm current details on
-https://audiodeliverynetwork.com/pricing before quoting other numbers.
+https://audiodelivery.net/pricing before quoting other numbers.
 
 ## Hosts (do not confuse)
 
 | Role | Host |
 |------|------|
-| Marketing / docs | `https://audiodeliverynetwork.com` |
+| Marketing / docs | `https://audiodelivery.net` |
 | API | `https://api.audiodelivery.net` |
 | Account dashboard | `https://account.audiodelivery.net` |
 | CDN delivery | `{organization_id}.audiodelivery.net` |
@@ -51,4 +51,4 @@ https://audiodeliverynetwork.com/pricing before quoting other numbers.
 - **Output** — result of applying a preset to a track (file and/or related data)
 - **Format standardization** — transcoding to a consistent codec/bitrate/channels — **not** LUFS loudness normalization
 
-Canonical: https://audiodeliverynetwork.com/for-ai-agents/
+Canonical: https://audiodelivery.net/for-ai-agents/

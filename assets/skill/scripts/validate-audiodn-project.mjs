@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const API_HOST = 'api.audiodelivery.net';
-const MARKETING_HOST = 'audiodeliverynetwork.com';
+const MARKETING_HOST = 'audiodelivery.net';
 
 const SCAN_EXT = new Set([
   '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.vue', '.svelte', '.astro',
@@ -172,7 +172,7 @@ function ruleFindings(file, relPath, content, known, config) {
       const raw = m[0].replace(/[.,'"`);]+$/, '');
       const norm = normalizePath(raw);
       if (!known.has(norm)) {
-        add('invented-endpoint', 'error', i, `Unknown AudioDN endpoint "${raw}".`, 'Verify the path against https://audiodeliverynetwork.com/openapi.json — do not invent endpoints.');
+        add('invented-endpoint', 'error', i, `Unknown AudioDN endpoint "${raw}".`, 'Verify the path against https://audiodelivery.net/openapi.json — do not invent endpoints.');
       }
     }
 

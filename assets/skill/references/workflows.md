@@ -62,7 +62,7 @@ track. Each track requires its own track-creation request.
 1. Decide fit, then the upload and playback terminals independently (`references/choosing-an-integration.md`).
 2. Add the upload flow, a processing-readiness gate, and playback (session or
    components). Link to canonical docs instead of pasting large sections.
-3. Describe format standardization via variants — not loudness/LUFS.
+3. Describe format standardization via output presets — not loudness/LUFS.
 
 ## Audit an integration
 

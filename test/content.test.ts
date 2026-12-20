@@ -35,7 +35,7 @@ describe('canonical guidance content', () => {
   it.each([
     ['server-key boundary', /never put api access credentials/i],
     ['no invented endpoints', /never invent endpoints/i],
-    ['verify against OpenAPI', /audiodeliverynetwork\.com\/openapi\.json/],
+    ['verify against OpenAPI', /audiodelivery\.net\/openapi\.json/],
     ['per-track upload requirement', /track_upload\.upload_url/],
     ['creating a session is not the whole flow', /creating an upload session is not the whole/i],
     ['readiness before playback', /track_status_id === 'ready'|processing readiness/i],

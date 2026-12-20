@@ -61,7 +61,7 @@ and obsolete documentation URLs. Implementation:
 ## Canonical sources
 
 - Skill + references: synced from `../ai-plugin/src/skills/audiodn`
-- OpenAPI snapshot: `npm run sync` from `https://audiodeliverynetwork.com/openapi.json`
+- OpenAPI snapshot: `npm run sync` from `https://audiodelivery.net/openapi.json`
   (or local mono via `AUDIODN_LOCAL_PUBLIC`)
 
 If you also install the Cursor/Claude/Codex AudioDN plugin in the same repo,

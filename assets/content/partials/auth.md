@@ -9,7 +9,7 @@ AudioDN credentials:
   browser or app for web components **and** custom clients that call the
   session routes. Mint via `POST /v1/api_key` with an API Access key.
 - **Inline Share key** (`share`): path credential for
-  `GET /v1/stream/{track_id}/{share_key}` (exactly one variant). Also creatable
+  `GET /v1/stream/{track_id}/{share_key}` (exactly one output index). Also creatable
   via `POST /v1/api_key`.
 - **URL Signing key**: HMAC secret for signed delivery URLs. Dashboard-only.
 - **Session IDs as capability tokens**: some endpoints are authorized by a

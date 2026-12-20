@@ -82,5 +82,5 @@ per-track request so agents never skip step 2.
 - Starting playback before `track_status_id` is ready (or terminal `incomplete` with a usable file)
 - Using the marketing host for `/v1/` calls
 
-Canonical: https://audiodeliverynetwork.com/docs/api/upload-sessions  
+Canonical: https://audiodelivery.net/docs/api/upload-sessions  
 OpenAPI operationIds: `createUploadSession`, `createUploadSessionTrack`.

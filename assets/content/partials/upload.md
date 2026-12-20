@@ -16,5 +16,5 @@ The upload lifecycle is multi-step. Creating a session alone uploads nothing.
 The per-track upload URL is **short-lived and single-purpose**. Never store it
 in a database, cache it, or treat it as a permanent link — mint a fresh track if
 it expires. `track.base_path` / `track.base_url` ARE durable — store them if you
-use signed delivery (each variant file is that prefix plus a suffix and
+use signed delivery (each output file is that prefix plus a suffix and
 extension, e.g. `{base_url}_128.mp3`). See `references/upload-flow.md` in the Skill.

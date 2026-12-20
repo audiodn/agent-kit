@@ -30,7 +30,7 @@ code and out of the hosted client config — pasted keys are rejected there.
    Player/Uploader key in-client (Web/Mobile). Client-side keys only in their
    documented scopes.
 2. Never invent endpoints, fields, status names, or limits. Verify unfamiliar
-   calls against https://audiodeliverynetwork.com/openapi.json. For processing
+   calls against https://audiodelivery.net/openapi.json. For processing
    readiness, poll live `track.track_status_id` (`initialized`, `processing`,
    `fallback`, `fallback_processing`, `ready`, `incomplete`, `error`,
    `init_error`) — do not use obsolete `status` aliases such as `initializing`
@@ -42,7 +42,7 @@ code and out of the hosted client config — pasted keys are rejected there.
    transcoding output presets and may provide waveform level data — not loudness
    targeting.
 6. API host is `https://api.audiodelivery.net` (paths under `/v1/`). Never call
-   `/v1/` on the marketing host `audiodeliverynetwork.com`.
+   `/v1/` on the marketing host `audiodelivery.net`.
 7. Do not silently enable destructive operations. Do not log Authorization
    headers or AudioDN API keys.
 8. Persist the **durable** IDs (`collection_id`, `track_id`, output delivery

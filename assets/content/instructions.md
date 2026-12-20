@@ -2,7 +2,7 @@
 
 This project uses (or integrates with) **AudioDN** (Audio Delivery Network).
 AudioDN handles audio **upload, processing, format standardization via
-variants, previews, waveforms, secure delivery, and playback**. It does **not**
+output presets, previews, waveforms, secure delivery, and playback**. It does **not**
 perform LUFS loudness normalization or gain mastering. Follow this guidance
 whenever you write or review code that touches AudioDN.
 
@@ -19,7 +19,7 @@ API shapes.
    calling session routes).
 2. **Never invent endpoints, fields, or parameters.** Verify every operation
    against the canonical OpenAPI document:
-   `https://audiodeliverynetwork.com/openapi.json`. Poll live
+   `https://audiodelivery.net/openapi.json`. Poll live
    `track.track_status_id` — not obsolete `status` aliases such as
    `initializing` / `failed`.
 3. **Creating an upload session is not the whole upload flow.** Create one
@@ -30,7 +30,7 @@ API shapes.
 5. **Preserve existing API compatibility.** Do not change request/response
    shapes, rename endpoints, or drop backward-compatible behavior.
 6. **Use the correct hosts.** API base is `https://api.audiodelivery.net/v1/`.
-   The marketing/docs host `audiodeliverynetwork.com` must never be used as the
+   The marketing/docs host `audiodelivery.net` must never be used as the
    API origin for `/v1/` requests.
 
 {{PARTIALS}}
@@ -55,10 +55,10 @@ and the same canonical OpenAPI remains the source of truth.
 
 ## Canonical references
 
-- OpenAPI 3.1 spec: https://audiodeliverynetwork.com/openapi.json
-- LLM-readable overview: https://audiodeliverynetwork.com/llms-full.txt
-- Docs: https://audiodeliverynetwork.com/docs
-- AI-agent guide: https://audiodeliverynetwork.com/for-ai-agents
+- OpenAPI 3.1 spec: https://audiodelivery.net/openapi.json
+- LLM-readable overview: https://audiodelivery.net/llms-full.txt
+- Docs: https://audiodelivery.net/docs
+- AI-agent guide: https://audiodelivery.net/for-ai-agents
 - MCP server: https://www.npmjs.com/package/@audiodn/mcp
 - Cursor / Claude / Codex plugin: https://www.npmjs.com/package/@audiodn/ai-plugin
 

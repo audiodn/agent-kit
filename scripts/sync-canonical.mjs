@@ -17,7 +17,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SNAP = join(ROOT, 'assets', 'snapshots');
 const KNOWN = join(ROOT, 'assets', 'skill', 'scripts', 'known-endpoints.json');
 
-const SITE = process.env.AUDIODN_SITE || 'https://audiodeliverynetwork.com';
+const SITE = process.env.AUDIODN_SITE || 'https://audiodelivery.net';
 const TARGETS = [
   { name: 'openapi.json', url: `${SITE}/openapi.json` },
   { name: 'llms-full.txt', url: `${SITE}/llms-full.txt` },

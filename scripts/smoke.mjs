@@ -52,7 +52,7 @@ try {
     join(bad, 'app.js'),
     [
       "const key = 'adn_api_abcdef123456';",
-      "fetch('https://audiodeliverynetwork.com/v1/tracks', { headers: { Authorization: `Bearer ${key}` } });",
+      "fetch('https://audiodelivery.net/v1/tracks', { headers: { Authorization: `Bearer ${key}` } });",
     ].join('\n'),
   );
   let failed = false;

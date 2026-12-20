@@ -9,7 +9,7 @@ both, and never an API Access key.
 - **`api-key`** — a scoped Client-Side Player/Uploader key. Minted in the
   dashboard or via `POST /v1/api_key` (see `references/authentication.md`).
   Long-lived (or `expires_at`-bounded), scoped by collection/track/creator/
-  variants; the component creates its own sessions and self-serves all API calls,
+  outputs; the component creates its own sessions and self-serves all API calls,
   no backend.
 - **`play-session-id` / `upload-session-id`** — the server mints the session with
   an API Access key (applying entitlement checks) and passes only the session ID.
@@ -26,8 +26,8 @@ Key attributes:
 - `api-key` **or** `play-session-id` (never both; never a server API Access key)
 - `scope` — `track` | `collection`
 - `id` — track or collection id matching scope
-- `variants` — comma-separated delivery outputs in priority order, e.g. `hq,lq` (first is default). This is the attribute published `@audiodn/components` reads, including `@latest` on the CDN above.
-- `outputs` — the same list on the next components release. The current package ignores it, so do not replace `variants` on existing embeds yet. When a release reads both, `variants` wins, matching play-session requests.
+- `outputs` — comma-separated output preset indexes in priority order, e.g. `hq,lq` (the first is the default). Read by `@audiodn/components` 0.7.0 and later, including `@latest` on the CDN above.
+- `variants` (and `output-indexes`) — deprecated aliases for `outputs`, still read. If an element sets `variants`, it wins over `outputs`, so remove it when switching.
 - `size` — `x-small` | `small` | `regular` (default `regular`; applies to the `default` layout)
 - `variant` — layout: `default` (full player) | `inline` (compact play/pause button with a clockwise progress ring + settings menu; shows no track info — surface it yourself). `height` sizes the inline button.
 - `theme` — `auto` | `dark` | `light`
@@ -70,4 +70,4 @@ counterpart to the uploader.
 
 Theming uses `--adn-*` CSS custom properties.
 
-Canonical: https://audiodeliverynetwork.com/docs/components/player (and uploader / recorder / waveform pages).
+Canonical: https://audiodelivery.net/docs/components/player (and uploader / recorder / waveform pages).

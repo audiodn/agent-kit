@@ -33,9 +33,13 @@ Do not assume a just-uploaded track is ready. The uploader component’s
   (lossy codecs include `aac`, `mp3`, `ogg`, `opus` per docs). Preview bodies may
   include `preview_type`, `preview_seconds` / percent fields, and
   `preview_start_percent`. Optional `is_required` and `notes` are accepted.
-  Org-wide recipes (analysis, waveform assets, original) are configured in the
-  dashboard. Transcription fields on the track are org-provisioned, not a
-  self-serve preset. (Output presets were previously called variants.)
+  Org-wide presets are managed with `POST/PUT/DELETE /v1/output_preset` (custom
+  `transcode` and `preview` presets) and `POST /v1/output_preset/apply_category`
+  (seeds a recommended pack — music, podcast, voice, … — including waveform,
+  levels, and transcription presets). MCP: `adn_create_output_preset`,
+  `adn_update_output_preset`, `adn_delete_output_preset`,
+  `adn_apply_output_preset_category`. Analysis and original handling are
+  automatic. (Output presets were previously called variants.)
 
 Canonical endpoints: `GET /v1/output_preset`, `GET /v1/output_preset/{output_preset_id}`,
 `POST /v1/track/{track_id}/output`. Legacy aliases `/v1/variant` and
@@ -56,5 +60,5 @@ Say “supported input formats,” not “every audio format.”
 Waveform **levels** may be scaled 0–1 for visualization (`is_normalize` in
 analysis/waveform contexts) — that is display data, not loudness mastering.
 
-Canonical: https://audiodeliverynetwork.com/docs/variant-types and
+Canonical: https://audiodelivery.net/docs/output-presets and
 `/docs/webhooks/track-processing`.

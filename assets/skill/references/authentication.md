@@ -7,7 +7,7 @@
 | **API Access** | Server only | Full API access via `Authorization: Bearer <key>`. Mint client keys; create upload/play sessions; manage resources. Created in the dashboard, not via public `POST /v1/api_key`. |
 | **Client-Side Player** (`player`) | Browser / app / `<audiodn-player>` | Playback-scoped. Can create play sessions in-client. |
 | **Client-Side Uploader** (`uploader`) | Browser / app / `<audiodn-uploader>` | Upload-scoped. Can create upload sessions in-client. |
-| **Inline Share** (`share`) | Public share path | Single-variant inline share via `GET /v1/stream/{track_id}/{share_key}`. Creatable via `POST /v1/api_key` or the dashboard. Exactly one variant; `expires_at` ignored. |
+| **Inline Share** (`share`) | Public share path | Single-output inline share via `GET /v1/stream/{track_id}/{share_key}`. Creatable via `POST /v1/api_key` or the dashboard. Exactly one output index; `expires_at` ignored. |
 | **URL Signing key** | Server / edge only | HMAC-SHA256 signed delivery URLs. Dashboard-only (not creatable via `POST /v1/api_key`). |
 | **Session IDs** | Path capability tokens | Authorize specific upload/play endpoints without Bearer |
 
@@ -60,5 +60,5 @@ Inline share uses the share key in the path (also no Bearer):
 - Client-side keys only in their documented component/API scopes.
 - Errors typically use `{ ok: false, message, api_request_id }` with 400/401/404/500.
 
-Canonical: https://audiodeliverynetwork.com/docs/api and
-https://audiodeliverynetwork.com/openapi.json
+Canonical: https://audiodelivery.net/docs/api and
+https://audiodelivery.net/openapi.json

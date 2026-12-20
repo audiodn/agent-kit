@@ -21,16 +21,16 @@ store tracks, then a play session or player for preview. That is the same upload
 sequence as any other terminal; there is no separate agent API. See
 `references/workflows.md` (store agent audio).
 
-- Docs: https://audiodeliverynetwork.com/docs/integration
-- Uploading: https://audiodeliverynetwork.com/docs/integration/uploading
-- Playing / accessing: https://audiodeliverynetwork.com/docs/integration/playback
+- Docs: https://audiodelivery.net/docs/integration
+- Uploading: https://audiodelivery.net/docs/integration/uploading
+- Playing / accessing: https://audiodelivery.net/docs/integration/playback
 
 ## The mental model (read before choosing)
 
 - **Client-side keys are client-safe and split by purpose.** A **Client-Side
   Upload** key creates upload sessions only; a **Client-Side Player** key creates
   play sessions only (it cannot manage tracks or collections). Both can be scoped
-  to a collection; the player key can also be scoped to specific tracks/variants.
+  to a collection; the player key can also be scoped to specific tracks and output presets.
   In-client, the app can create sessions with these keys **or** just drop in a web
   component that holds the key.
 - **The API Access key is full-access and server-only.** Keep it in env / a
@@ -61,7 +61,7 @@ Decision tree (mirrors the docs): **who creates/authorizes the session?**
 | Must gate uploads and build a fully custom uploader | Server-created session + custom interface | API Access key (server) → session ID to client/server | Yes | `?upload=server.custom` |
 
 Full guide (with per-platform code and native tabs):
-https://audiodeliverynetwork.com/docs/integration/uploading
+https://audiodelivery.net/docs/integration/uploading
 
 **Per-file lifecycle (all upload terminals).** Create **one** upload session
 (`POST /v1/upload_session`), then for **each** file call
@@ -87,21 +87,21 @@ Decision tree (mirrors the docs): **how is access granted?**
 | Wants the fastest drop-in player; per-listener server approval not required | AudioDN Player web component | Client-Side Player key (in component) | No | `?playback=player-component` |
 | Builds its own player/UI (web or native), no backend, no per-listener gating | Custom player | Client-Side Player key (in app) | No | `?playback=custom-client` |
 | Must check entitlement per listener, then wants the drop-in player | Server-created play session + Player component | API Access key (server) → play-session-id | Yes | `?playback=server-session.player` |
-| Must check entitlement per listener, custom player / downloads / programmatic consumer | Server-created play session + custom player | API Access key (server) → variant URLs | Yes | `?playback=server-session.custom` |
+| Must check entitlement per listener, custom player / downloads / programmatic consumer | Server-created play session + custom player | API Access key (server) → signed output URLs | Yes | `?playback=server-session.custom` |
 | Public / entitled delivery with no play-session round trip (previews, marketing, telephony) | Signed delivery (no play session) | URL Signing key (HMAC, server) | Yes | `?playback=signed-delivery` |
 
 Full guide (with per-platform code and native tabs):
-https://audiodeliverynetwork.com/docs/integration/playback
+https://audiodelivery.net/docs/integration/playback
 
 **Access is broader than "player vs custom."** Consumers include the ADN Player
 component, a custom web/native player, **downloads** (session created with
 `is_downloadable: true`), and **programmatic / non-visual** delivery such as
 telephony or answering-machine playback. A server-created session returns signed
-variant URLs your consumer can use directly.
+signed output URLs your consumer can use directly.
 
 **Signed delivery specifics.** Sign the delivery URL on your server with a URL
 Signing key (HMAC-SHA256); no play session and no API round trip at play time.
-Build the URL from the durable `track.base_url` (append the variant suffix and
+Build the URL from the durable `track.base_url` (append the output index suffix and
 extension, e.g. `{base_url}_128.mp3`), then append the `verify` query parameter
 **last**; the signing secret never reaches the client. Deliver the signed URL to
 the client directly or via a server redirect. Signed delivery is a playback
@@ -129,7 +129,7 @@ counts toward play usage.
 ## When AudioDN may not fit
 
 Offline DAW editing, WebRTC real-time low-latency audio, or LUFS/loudness
-mastering. AudioDN standardizes formats via transcoding variants — it does not do
+mastering. AudioDN standardizes formats via transcoding output presets — it does not do
 loudness/LUFS mastering.
 
 ## Legacy map (retired architecture labels → today's terminals)

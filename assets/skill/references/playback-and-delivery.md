@@ -45,7 +45,7 @@ Sign delivery URLs on your server or edge with a URL Signing key (HMAC-SHA256),
 bypassing play sessions and the ADN round trip at play time. Append the `verify`
 query parameter **last**. The MAC covers `pathname + query + issued` (unix
 seconds); the token is `{issued}-{base64url_mac}`. Full algorithm:
-https://audiodeliverynetwork.com/docs/api/signing-keys (not fully spelled in
+https://audiodelivery.net/docs/api/signing-keys (not fully spelled in
 OpenAPI). The signing secret never goes to the client. Deliver the signed URL to
 the client directly or via a server redirect. This skips play sessions entirely —
 do not also mint a play session for the same stream, and do not feed signed URLs
@@ -61,7 +61,7 @@ the host, for when you construct the host yourself.
 
 `GET /v1/stream/{track_id}/{share_key}` validates an Inline Share key and returns
 302 to a short-lived signed CDN URL for that key's single output index. No Bearer
-header. See https://audiodeliverynetwork.com/docs/api/share.
+header. See https://audiodelivery.net/docs/api/share.
 
 ## Components
 
@@ -69,6 +69,6 @@ Pass a Client-Side Player key **or** a server-provisioned `play-session-id` to
 `<audiodn-player>` — never both, and never an API Access key. See
 `references/web-components.md`.
 
-Canonical: https://audiodeliverynetwork.com/docs/api/play-sessions and
-https://audiodeliverynetwork.com/docs/integration/playback?playback=signed-delivery
+Canonical: https://audiodelivery.net/docs/api/play-sessions and
+https://audiodelivery.net/docs/integration/playback?playback=signed-delivery
 OpenAPI: `createPlaySession`, `getPlayTrack`, `downloadPlayTrackVariant`.

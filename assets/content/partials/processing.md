@@ -1,7 +1,7 @@
 ## Processing and readiness
 
 After the bytes are uploaded, AudioDN processes the track: probing, waveform
-generation, variant transcodes/previews, optional fallback processing, and cover
+generation, output preset transcodes/previews, optional fallback processing, and cover
 extraction. This takes time, so a track is not playable the instant it uploads.
 
 Determine readiness in one of two ways:
@@ -14,4 +14,4 @@ Determine readiness in one of two ways:
   transitional status.
 
 Never build a playback experience that assumes a just-uploaded track is ready.
-See `references/processing-and-variants.md` in the Skill.
+See `references/processing-and-variants.md` (output presets) in the Skill.

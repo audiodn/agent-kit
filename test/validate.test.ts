@@ -68,7 +68,7 @@ describe('validator rules', () => {
 
   it('incorrect-api-origin', () => {
     const cwd = project({
-      'server.js': "fetch('https://audiodeliverynetwork.com/v1/track');\n",
+      'server.js': "fetch('https://audiodelivery.net/v1/track');\n",
     });
     expect(rules(cwd)).toContain('incorrect-api-origin');
   });
@@ -85,7 +85,7 @@ describe('validator rules', () => {
       'server.js': [
         "fetch('https://api.audiodelivery.net/v1/organization/{organization_id}/webhooks');",
         "fetch('https://api.audiodelivery.net/v1/track/{track_id}/processing');",
-        "const docs = 'https://audiodeliverynetwork.com/docs/integration';",
+        "const docs = 'https://audiodelivery.net/docs/integration';",
       ].join('\n'),
     });
     const found = rules(cwd);

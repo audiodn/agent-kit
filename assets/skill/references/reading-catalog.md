@@ -42,6 +42,6 @@ Create a collection before uploading if you do not have one:
 - Prefer the ready-made `cover_image` size URLs on play-session / play-track
   responses over rebuilding them from `cloudflare_image_id`.
 
-Canonical: https://audiodeliverynetwork.com/docs/api/tracks,
-https://audiodeliverynetwork.com/docs/api/collections,
-https://audiodeliverynetwork.com/docs/api/variants (output presets)
+Canonical: https://audiodelivery.net/docs/api/tracks,
+https://audiodelivery.net/docs/api/collections,
+https://audiodelivery.net/docs/api/output-presets (output presets)
