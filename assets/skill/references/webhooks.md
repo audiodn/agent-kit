@@ -31,7 +31,7 @@ Transitional states (`initialized`, `processing`, `fallback`,
 files-complete event. Prefer this over polling `GET /v1/track/{track_id}`.
 Key on `track_id` + `status`.
 
-## Track Files (`track_file.created` / `track_file.failed`)
+## Track Files (`track_file.created` / `track_file.updated` / `track_file.failed`)
 
 One event per track file (an output from an output preset) — easier than scanning
 a whole `files[]` array. Each payload carries `status` (`success` / `failed`) and
@@ -39,6 +39,17 @@ a `file` object with `is_success` and the nested `variant` (historical field for
 the output preset). On failure, `file.url` is null and the reason is in
 `message`. Use to unlock a per-output asset (e.g. a lossless download) the moment
 it lands. Key on `file_id` (or `track_id` + `file.variant.index`).
+
+This is the only webhook for outputs added to or changed on a track that is
+already ready (`POST /v1/track/{id}/output`, reprocess): the track stays ready,
+so Track Processing does not fire. `track_file.updated` means a live output was
+regenerated over its previous file at the same path (`replaced: true`). A
+failed regeneration that kept the old file sends `track_file.failed` with
+`previous_kept: true` and `file` = the old, still-served file — do not take
+the output offline in that case. Payloads also carry `job_id` (matches the
+add/change response) and `output` (`index`, `output_type_id`,
+`is_track_output`). When an agent adds or changes outputs for a backend that
+must react, suggest setting this URL (`adn_set_webhooks`, `webhook_url_file`).
 
 ## Collection Sync (`collection.created` / `collection.updated` / `collection.deleted`)
 

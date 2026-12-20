@@ -99,6 +99,7 @@ with `ADN_API_KEY`.
 | Ask | MCP | Reference |
 |---|---|---|
 | Formats, quality, previews for all tracks | `adn_create_output_preset` (`apply_to_existing`), `adn_apply_output_preset_category` | `references/processing-and-outputs.md` |
+| Add or change one track's output (longer preview, exact window, transcript) | `adn_change_track_output`, `adn_create_track_output`, `adn_remove_track_output` | `references/processing-and-outputs.md` |
 | Preview for everyone, full after purchase | `adn_setup_gated_playback` | `references/gated-playback.md` |
 | Transcript / captions | `adn_transcribe_track`, `adn_get_transcript` | `references/transcription.md` |
 | Player / uploader / recorder on a page, theming | `adn_create_client_key` → `adn_build_*_embed` | `references/web-components.md` |

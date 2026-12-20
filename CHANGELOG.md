@@ -3,6 +3,12 @@
 All notable changes to `@audiodn/agent-kit` are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## 0.5.2
+
+- Skill resynced from `@audiodn/ai-plugin` 1.5.0: adding and changing outputs
+  on one track (`adn_change_track_output`, `replace`, `wait`, exact preview
+  windows) and the Track File webhook events for them.
+
 ## 0.5.1
 
 - Skill resynced from `@audiodn/ai-plugin` 1.4.0: gated previews,

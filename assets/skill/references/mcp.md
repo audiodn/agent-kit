@@ -42,6 +42,7 @@ format / qualité / bitrate → output preset. Pass `locale` (`en`, `fr`, `es`,
 | Let visitors upload / record | `adn_create_client_key` (uploader) → `adn_build_uploader_embed` / `adn_build_recorder_embed` |
 | Formats, previews, quality | `adn_list_output_presets` → `adn_create_output_preset` or `adn_apply_output_preset_category`; one track: `adn_create_track_output` (`references/processing-and-outputs.md`) |
 | Transcribe / captions | `adn_transcribe_track` → `adn_get_transcript` (`references/transcription.md`) |
+| Change one track's output ("preview 65 s", "from 1:10 to 2:15", "hq at 192k") | `adn_find_resource` → `adn_change_track_output` (waits for the result); undo `adn_remove_track_output` |
 | An output failed, or regenerate one | `adn_reprocess_track` (failed/missing by default, or `output_indexes`) → `adn_wait_for_processing` |
 | Notify my backend | `adn_set_webhooks`, `adn_test_webhook` (`references/webhooks.md`) |
 | Mobile app | `adn_get_guide` topic `native-playback` |

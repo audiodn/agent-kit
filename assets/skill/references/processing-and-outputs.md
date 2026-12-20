@@ -47,14 +47,35 @@ Do not assume a just-uploaded track is ready. The uploader component’s
   `apply_to_existing: true` (+ optional `collection_id`) processes the existing
   library with the new presets, one job per track; the transcript preset is
   never backfilled (it would spend AI Credits on every track).
-- **One track only:** `POST /v1/track/{track_id}/output`
+- **Add to one track after upload:** `POST /v1/track/{track_id}/output`
   (`adn_create_track_output`) with `transcode`, `preview`, or `transcribe`
-  (`language`, `diarize`; see `references/transcription.md`). The track returns
-  to processing until the new output is ready.
-- **Retry / regenerate:** `POST /v1/track/{track_id}/reprocess`
+  (`language`, `diarize`; see `references/transcription.md`). `index` defaults
+  to `preview` / `transcript`.
+- **Change one track's output:** same endpoint with an index the track already
+  has and `"replace": true` (MCP `adn_change_track_output` for plain-language
+  asks like "make the preview 65 seconds" or "preview from 1:10 to 2:15").
+  Only the fields sent change; codec, bitrate, and start are kept. Changing an
+  org preset's output creates an override for that track only. Exact preview
+  window (one track): `preview_start_seconds` + `preview_end_seconds` (or +
+  `preview_seconds`) — e.g. the section an artist picked in an editor. Undo:
+  `DELETE /v1/track/{track_id}/output/{index}` (`adn_remove_track_output`)
+  goes back to the preset's version. Without `replace`, an existing index is
+  a 409.
+- **Get the result in the same call:** `"wait": true` (60 s) or seconds up to
+  120; `output.state` is `ready`, `failed` (`previous_kept` when the old file
+  still serves), or `pending` (`timed_out`). Otherwise poll
+  `GET /v1/track/{track_id}/processing` or use the Track File webhook.
+- **Retry / regenerate unchanged:** `POST /v1/track/{track_id}/reprocess`
   (`adn_reprocess_track`). No body reruns outputs that failed or were never
-  produced; `output_indexes` reruns exactly those. Outputs overwrite their
-  previous files. Transcription reruns only when named.
+  produced; `output_indexes` reruns exactly those. Transcription reruns only
+  when named. Takes `wait` too.
+- **What happens to the track:** added, changed, and reprocessed outputs on a
+  `ready` track run as separate output jobs. The track stays `ready` and
+  playable, the old file keeps serving until the new one succeeds (same
+  delivery path; the CDN copy is refreshed), a failure keeps the old file, and
+  the result arrives on the Track File webhook — the Track Processing webhook
+  does not fire. Integrations that wait for "track ready" again after such a
+  change will wait forever: wait on the output instead.
 
 ## Terminology — “normalization”
 

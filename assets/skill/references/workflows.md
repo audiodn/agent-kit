@@ -96,7 +96,9 @@ include the transcript index in a play session's `output_indexes` for a signed
 `adn_list_output_presets` first. Then the smallest change: a recommended pack
 (`adn_apply_output_preset_category`), one org preset
 (`adn_create_output_preset`), or one track (`adn_create_track_output`). Confirm
-before `apply_to_existing` on a large library. Regenerate with
+before `apply_to_existing` on a large library. Change one track's output ("make
+this preview 65 seconds", "start it at 1:10") with `adn_change_track_output`;
+undo with `adn_remove_track_output`. Regenerate unchanged with
 `adn_reprocess_track`. Detail: `references/processing-and-outputs.md`.
 
 For reading catalog/metadata (fetch track/collection info), see
