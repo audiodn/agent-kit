@@ -1,6 +1,6 @@
 {
   "note": "Canonical AudioDN v1 path templates from the public OpenAPI (https://audiodelivery.net/openapi.json). Maintained here in ai-plugin (the single source; agent-kit copies it with sync:skill). Used by validate-audiodn-project.mjs to detect invented endpoints.",
-  "openapiVersion": "1.6.0",
+  "openapiVersion": "1.6.1",
   "apiBase": "https://api.audiodelivery.net/v1",
   "paths": [
     "/v1/ai_credits",
