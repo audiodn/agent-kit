@@ -1,18 +1,18 @@
 {
-  "openapiVersion": "1.6.3",
+  "openapiVersion": "1.7.1",
   "generatedBy": "scripts/sync-canonical.mjs",
   "sources": [
     {
       "name": "openapi.json",
       "url": "https://audiodelivery.net/openapi.json",
-      "fetchedAt": "2026-12-20",
-      "sha256": "337a2ed664491a138c1c357bdf8e7eb28675241b8128f3da9a187b3b3e5202e6"
+      "fetchedAt": "2026-12-21",
+      "sha256": "75fb3398dfcf4a19fcf163422d3ce408d88843f85d6ae73d43b68d0f08f7c5f3"
     },
     {
       "name": "llms-full.txt",
       "url": "https://audiodelivery.net/llms-full.txt",
-      "fetchedAt": "2026-12-20",
-      "sha256": "b2f307227609bfc58124669795dacadbc328a0695934449bd70d085601744fea"
+      "fetchedAt": "2026-12-21",
+      "sha256": "51f70c9cb23a285eafe425e6e47e59c08ab87575db5f1c3a52d3baebf81b3b7a"
     }
   ]
 }
